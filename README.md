@@ -1,0 +1,27 @@
+# Short-term momentum in Chinese A shares
+
+Two stocks can both gain 8% in ten trading sessions. If one stock's industry gained 7% and the other's gained 1%, their returns relative to peers were quite different. Which part of the move carries into the next week?
+
+This study splits each stock's past return into its Shenwan industry average and its return relative to that average. Across **559 weeks from 2015 to 2025**, the stocks furthest ahead of their industries underperformed those furthest behind by **47.76 basis points the following week**, on average. The corresponding spread between strong and weak industries was +14.89 basis points, with a 95% interval spanning zero. Both figures are before trading costs. [Results and limitations](RESULTS.md) · [Evaluation notebook](notebooks/07_evaluate_momentum_signals.ipynb)
+
+![Average next-week stock returns from Q1 through Q5 were +30.11, +33.91, +30.73, +20.91 and −17.65 basis points.](figures/within_momentum_quintiles.png)
+
+Q2 had the highest average next-week return. The largest drop was from Q4 to Q5, the group that had outperformed its industry peers by the most. [Plotting script](figures/plot_quintiles.py)
+
+## Follow the analysis
+
+| Stage | What happens | Notebooks |
+| --- | --- | --- |
+| Prepare the data | Select Shanghai and Shenzhen A shares, reconstruct dated industry membership and align daily quotes with weekly closes. | [01 Stock universe](notebooks/01_download_basic_data.ipynb) · [02 Shenwan history](notebooks/02_download_industry_data.ipynb) · [03 Quotes and returns](notebooks/03_download_daily_history.ipynb) |
+| Build the signals | Compound each stock's returns, then calculate its industry mean and its deviation from that mean. | [04 Stock momentum](notebooks/04_build_weekly_stock_panel.ipynb) · [05 Industry decomposition](notebooks/05_build_industry_signals.ipynb) |
+| Test predictability | Apply the liquidity and forward-return rules. Evaluate the 10-day signal and compare it with 20 days on matched stocks. | [06 Evaluation samples](notebooks/06_build_evaluation_universe.ipynb) · [07 Weekly tests](notebooks/07_evaluate_momentum_signals.ipynb) |
+
+The published CSVs can be read directly. The results include weekly portfolio returns, period summaries and paired tests. The diagnostics show how many stocks enter or leave the sample at each stage. [Results tables](results/) · [Sample counts](diagnostics/)
+
+## Reproduce V1
+
+1. From the repository root, install the Python dependencies with `python -m pip install -r requirements.txt`.
+2. For a fresh download, set `TUSHARE_TOKEN` in your environment or put `TUSHARE_TOKEN=your_token_here` in a local `.env` at the repository root. The account needs access to the Tushare endpoints used in 01–03. These notebooks reuse cached source files in `Data/` when available.
+3. Launch `jupyter lab` from the repository root. Run 01 through 07 in order, starting each notebook with a fresh kernel.
+
+The notebooks write local data under `Data/`. To run only 07, place `stock_evaluation.parquet` and `industry_evaluation.parquet` from 06 in `Data/Processed/evaluation_universe/`. The three result CSVs from a new run appear in `Data/Processed/momentum_results/full/`.

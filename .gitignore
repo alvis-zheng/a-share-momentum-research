@@ -1,0 +1,16 @@
+# API credentials
+.env
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Local datasets
+Data/
+
+# Temporary files
+.DS_Store
+Thumbs.db

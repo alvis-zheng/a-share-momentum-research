@@ -1,0 +1,44 @@
+# V1 results
+
+**Ten-day industry-relative winners underperformed industry-relative losers the following week.** Across 559 weekly sorts from 30 January 2015 to 26 December 2025, the strongest fifth averaged −17.65 basis points the next week and the weakest fifth +30.11. Winners trailed in 351 weeks (62.8%). [Weekly results](results/weekly_results.csv) · [Limitations](#limitations) · [V2 and V3](#research-plan)
+
+## Where the reversal appears
+
+`MOM` compounds each stock's returns. `INDMOM` averages `MOM` across eligible stocks in its industry. `WITHIN = MOM − INDMOM`. The stock tests rank all eligible stocks together each week. The industry test ranks industries and uses the equal-weighted next-week return of each industry's evaluated stocks.
+
+| Ranked asset | 10-day signal | Mean Rank IC | Q5 − Q1 (bp/week) | 95% interval for spread |
+| --- | --- | ---: | ---: | ---: |
+| Stock | Own momentum (`MOM`) | −0.0484 | −38.82 | [−55.86, −21.77] |
+| Stock | Industry mean (`INDMOM`) | −0.0059 | +13.25 | [−2.68, +29.18] |
+| Stock | Relative to industry (`WITHIN`) | −0.0495 | **−47.76** | **[−62.68, −32.85]** |
+| Stock | Industry mean excluding the stock | −0.0017 | +17.22 | [+2.84, +31.60] |
+| Stock | Relative to industry excluding the stock | −0.0494 | −47.69 | [−62.58, −32.79] |
+| Industry | Industry mean (`INDMOM`) | +0.0151 | +14.89 | [−0.71, +30.49] |
+
+Rank IC is the weekly Spearman correlation with next-week returns. Q5 − Q1 is the gross return of the highest-scoring group minus the lowest. Tied scores stay together. Weeks receive equal weight. The approximate 95% intervals use four-lag Newey–West standard errors. [Factor summary](results/factor_summary.csv)
+
+Removing the industry mean made the stock spread **8.94 bp more negative** than sorting on raw momentum (paired 95% interval for `WITHIN − MOM` [−14.62, −3.27] bp). The Rank IC difference was −0.0011 [−0.0051, +0.0030]. The clearest effect of the adjustment was at the two ends of the ranking. [Paired comparisons](results/paired_comparisons.csv)
+
+## How stable is the result?
+
+- **Self-inclusion.** Removing the stock multiplies its `WITHIN` score by $n/(n-1)$ in an equal-weighted industry of size $n$. This preserves ranks among peers and shifted the overall spread by just +0.07 bp.
+- **Lookback.** The 10-day test uses **1,940,047 stock-weeks**, including 10,737 without a 20-day signal. On the **1,929,310 matched stock-weeks**, `WITHIN` spreads were −48.94 bp at 10 days and −51.74 bp at 20 days. The paired 10-minus-20 difference was +2.80 bp [−5.62, +11.22]. [Paired comparisons](results/paired_comparisons.csv) · [Sample counts](diagnostics/universe_counts_by_week.csv)
+- **Classification periods.** The stock `WITHIN` spread was −50.58 bp under SW2014 and −43.61 bp under SW2021. Industry ranks showed less persistence in the later sample. Their Rank IC moved from +0.0384 to −0.0193 and the industry spread from +21.02 to +5.85 bp. The later Rank IC interval includes zero. [Period estimates](results/factor_summary.csv)
+
+## Limitations
+
+- **Industry history.** Each stock has one label. SW2014 gives way to SW2021 on 30 July 2021, so the classification and calendar period change together. Historical publication dates and revisions are unverified. In the 10-day base, 14,755 of 2,171,887 stock-weeks (0.68%) lacked a dated industry, which can omit early STAR Market observations. Explaining the period difference through investor herding would require trading-flow evidence. [Coverage counts](diagnostics/factor_counts_by_week.csv)
+- **Peer groups and extremes.** Eligibility requires a signal-close quote, a listing age of at least 45 market sessions and at least 8 of 10 usable returns (16 of 20 for the longer window). A ten-contributor minimum preserves smaller industries. The smallest qualifying 10-day group had 14 stocks. Equal weighting and untrimmed returns leave the peer mean sensitive to extreme movers. [Industry counts](diagnostics/industry_counts_by_week.csv)
+- **Trading interpretation.** After signal formation, the liquidity screen targets the bottom 10% by 20-session average traded value in each industry. Among screened-in stocks, 2,043 stock-weeks without a next-week quote received zero and two with a recorded delisting by week-end were excluded. The gross in-sample spreads can carry sector and style exposures. A tradable test would need realistic entry prices, turnover costs and short availability. [Evaluation rules](notebooks/06_build_evaluation_universe.ipynb)
+
+## Research plan
+
+**V2 · How much does the industry definition matter?** Compare the original SW2014 and SW2021 periods (`Pre21` and `Post21`) with a retrospective SW2021 history where coverage permits (`Full21`). The backcast uses hindsight. Where the two histories overlap, `Matched` holds stocks and dates fixed and changes only the industry labels. A separate test will hold the labels fixed and vary how much each stock contributes to its industry's mean. Candidate weights include market or free-float capitalisation, traded value and inverse volatility.
+
+**V3 · Can several industries explain one stock's return?** A battery producer, for example, could move with both carmakers and materials suppliers. Let $w_{i,g,t}$ measure stock $i$'s exposure to industry $g$ at time $t$.
+
+$$
+\mathrm{MOM}_{i,t}=\sum_g w_{i,g,t}\,\mathrm{INDMOM}_{g,t}+\mathrm{RESMOM}_{i,t}.
+$$
+
+Estimate exposures using trailing data, for example with rolling regressions on industry returns that exclude the stock. Check whether correlated industries yield stable weights. Compare the residual signal with V1 on held-out weeks, then test whether observable industry cycles or lagged moves in related sectors help distinguish continuation from reversal.

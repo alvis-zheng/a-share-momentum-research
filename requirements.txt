@@ -1,0 +1,14 @@
+# Notebook environment
+jupyterlab
+
+# Numerical analysis and Parquet files
+numpy
+pandas>=2.0
+pyarrow
+
+# Source downloads in notebooks 01–03
+tushare
+python-dotenv
+
+# Rebuild the README figure
+matplotlib
