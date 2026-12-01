@@ -24,13 +24,9 @@ The baseline framework assigns each stock exclusively to a single industry. In p
 
 The proposed extension considers the following momentum decomposition:
 
-$$
-\mathrm{MOM}_{i,t}
-=
-\sum_{g=1}^{G} w_{i,g,t}\,\mathrm{INDMOM}_{g,t}
-+
-\mathrm{RESMOM}_{i,t}.
-$$
+```math
+\mathrm{MOM}_{i,t}=\sum_{g=1}^{G}w_{i,g,t}\,\mathrm{INDMOM}_{g,t}+\mathrm{RESMOM}_{i,t}.
+```
 
 Here, $w_{i,g,t}$ represents the time-varying exposure of stock $i$ to industry $g$ at time $t$, while $\mathrm{RESMOM}_{i,t}$ represents the component of stock momentum unexplained by the estimated industry exposures.
 
