@@ -8,6 +8,51 @@ This study splits each stock's past return into its Shenwan industry average and
 
 Q2 had the highest average next-week return. The largest drop was from Q4 to Q5, the group that had outperformed its industry peers by the most. [Plotting script](figures/plot_quintiles.py)
 
+## Research roadmap
+
+### V2 — Industry classification and construction sensitivity (planned)
+
+The baseline results differ across the SW2014 and SW2021 classification periods. V2 will investigate the extent to which momentum predictability depends on the definition and construction of industry momentum.
+
+- **Industry classification:** Compare SW2014 and SW2021 classifications while attempting to distinguish classification effects from temporal and sample-composition effects.
+- **Constituent weighting:** Investigate alternative weighting schemes for constructing industry momentum, rather than relying exclusively on equal weighting.
+- **Industry size:** Examine sensitivity to the minimum number of eligible constituents required to construct an industry signal.
+
+### V3 — Dynamic multi-industry exposure estimation (planned)
+
+The baseline framework assigns each stock exclusively to a single industry. In practice, a firm's market behaviour may reflect exposures to multiple industries, with the relative importance of these exposures varying across firms and over time.
+
+The proposed extension considers the following momentum decomposition:
+
+$$
+\mathrm{MOM}_{i,t}
+=
+\sum_{g=1}^{G} w_{i,g,t}\,\mathrm{INDMOM}_{g,t}
++
+\mathrm{RESMOM}_{i,t}.
+$$
+
+Here, $w_{i,g,t}$ represents the time-varying exposure of stock $i$ to industry $g$ at time $t$, while $\mathrm{RESMOM}_{i,t}$ represents the component of stock momentum unexplained by the estimated industry exposures.
+
+The central methodological challenge is to reliably estimate these unobservable, heterogeneous and time-varying exposures using only historical market data available at the time of estimation.
+
+Key research questions include:
+
+- **Adaptive estimation horizons:** Whether appropriate historical estimation windows vary across stocks, industries and time, rather than remaining fixed across the entire universe.
+- **Temporal weighting:** Whether historical observations should receive different weights, and whether the weighting structure should itself adapt to changes in market behaviour.
+- **Information selection:** Which observable market variables, such as returns, trading activity and volatility, provide reliable information for estimating industry exposures.
+- **Statistical identification:** How individual industry exposures can be distinguished when industry factors are highly correlated and historical observations are limited.
+- **Estimation stability:** How to balance responsiveness to changing exposures against statistical reliability, distinguishing underlying changes from estimation noise.
+- **Error propagation:** How uncertainty in estimated exposures affects momentum decomposition and the subsequent predictive power of residual momentum.
+
+The research will assess the suitability and limitations of existing statistical estimation methods and explore alternative estimation frameworks where necessary.
+
+Both the estimated exposures and the resulting residual momentum will be evaluated through statistical stability, economic interpretability and out-of-sample performance. Even if individual industry exposures cannot be reliably identified, their aggregate contribution to stock momentum may still be estimable.
+
+Beyond momentum decomposition, reliable dynamic industry exposure estimation could have broader applications in risk modelling, portfolio construction, return attribution and hedging.
+
+[Detailed results, limitations and research plan](RESULTS.md)
+
 ## Follow the analysis
 
 | Stage | What happens | Notebooks |
