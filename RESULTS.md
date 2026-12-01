@@ -33,12 +33,63 @@ Removing the industry mean made the stock spread **8.94 bp more negative** than 
 
 ## Research plan
 
-**V2 · How much does the industry definition matter?** Compare the original SW2014 and SW2021 periods (`Pre21` and `Post21`) with a retrospective SW2021 history where coverage permits (`Full21`). The backcast uses hindsight. Where the two histories overlap, `Matched` holds stocks and dates fixed and changes only the industry labels. A separate test will hold the labels fixed and vary how much each stock contributes to its industry's mean. Candidate weights include market or free-float capitalisation, traded value and inverse volatility.
+### V2 — Industry classification and construction sensitivity
 
-**V3 · Can several industries explain one stock's return?** A battery producer, for example, could move with both carmakers and materials suppliers. Let $w_{i,g,t}$ measure stock $i$'s exposure to industry $g$ at time $t$.
+**How much does the industry definition matter?**
 
-$$
-\mathrm{MOM}_{i,t}=\sum_g w_{i,g,t}\,\mathrm{INDMOM}_{g,t}+\mathrm{RESMOM}_{i,t}.
-$$
+- **Classification sensitivity.** Compare the original SW2014 and SW2021 periods (`Pre21` and `Post21`) with a retrospective SW2021 history where coverage permits (`Full21`). The backcast uses hindsight. Where the two histories overlap, `Matched` holds stocks and dates fixed and changes only the industry labels. This aims to distinguish classification effects from temporal and sample-composition effects.
+- **Constituent weighting.** Hold industry labels fixed and vary how much each stock contributes to its industry's momentum. Candidate weights include market capitalisation, free-float capitalisation, traded value and inverse volatility.
+- **Industry size.** Examine the sensitivity of industry momentum and within-industry momentum to alternative minimum constituent requirements.
+- **Robustness.** Retain the 10-day momentum window as the primary specification and use the 20-day window for robustness checks.
 
+### V3 — Dynamic multi-industry exposure estimation
+
+**Can stock momentum be decomposed more reliably by accounting for multiple, time-varying industry exposures?**
+
+The baseline framework assigns each stock exclusively to one industry. However, a firm's market behaviour may reflect multiple industry exposures. A battery producer, for example, could move with carmakers, electronics manufacturers and materials suppliers, with the relative importance of these exposures changing over time.
+
+Consider the following momentum decomposition:
+
+```math
+\mathrm{MOM}_{i,t}=\sum_{g=1}^{G}w_{i,g,t}\,\mathrm{INDMOM}_{g,t}+\mathrm{RESMOM}_{i,t}.
+```
+
+Here, $w_{i,g,t}$ represents the time-varying exposure of stock $i$ to industry $g$ at time $t$. Unlike fixed industry membership or business-composition weights, these exposures are intended to capture relationships implied by historical market behaviour.
+
+#### Methodological challenges
+
+The central challenge is not simply constructing the decomposition, but reliably estimating its unobservable exposure parameters using information available at each estimation date.
+
+- **Heterogeneous estimation horizons.** Different stocks may require different lengths of historical data. Even for the same stock, exposures to different industries may operate over different time scales.
+- **Adaptive estimation horizons.** The appropriate estimation window for a particular stock-industry relationship may itself change over time as market behaviour evolves.
+- **Temporal weighting.** Historical observations need not contribute equally to exposure estimation. Both the weighting structure and the rate at which older information loses relevance may vary across stocks, industries and time.
+- **Information selection.** Investigate which observable market variables provide useful information about industry exposures, including returns, trading activity and volatility.
+- **Statistical identification.** Highly correlated industry factors may produce substantially different exposure estimates with similar explanatory power, making individual exposures difficult to identify.
+- **Responsiveness and stability.** Longer estimation windows may produce more stable estimates but respond slowly to changing exposures, while shorter windows may capture recent changes at the cost of greater estimation uncertainty.
+- **Error propagation.** Errors in estimated industry exposures may distort the residual momentum signal and affect subsequent conclusions about return predictability.
+
+#### Proposed research approach
+
+1. Establish baseline exposure estimates using trailing regressions on industry returns, excluding the target stock from the industry return calculation where applicable.
+2. Assess the sensitivity of estimated exposures to estimation horizons, temporal weighting schemes and information sets.
+3. Investigate alternative statistical estimation methods capable of accommodating heterogeneous and time-varying exposures, particularly under limited observations and correlated industry factors.
+4. Examine whether the individual exposures are statistically identifiable and whether their aggregate contribution can be estimated reliably even when individual estimates remain unstable.
+5. Construct residual momentum signals using the estimated exposures and compare their predictive performance with the original single-industry decomposition.
+
+#### Evaluation
+
+The proposed framework will be evaluated in terms of:
+
+- Statistical identification and estimation uncertainty.
+- Exposure stability and responsiveness to changing market behaviour.
+- Economic interpretability.
+- Sensitivity to modelling assumptions.
+- Out-of-sample return predictability.
+- Incremental predictive value relative to V1.
+
+A further question is whether observable industry cycles or lagged movements in related industries help distinguish momentum continuation from reversal.
+
+Reliable estimation of individual industry exposures is not assumed to be achievable. Identifying the conditions under which exposure estimation becomes unreliable, and examining whether the aggregate industry component remains estimable, are themselves potential research objectives.
+
+Beyond momentum decomposition, reliable dynamic industry exposure estimation could have applications in risk modelling, portfolio construction, return attribution and hedging.
 Estimate exposures using trailing data, for example with rolling regressions on industry returns that exclude the stock. Check whether correlated industries yield stable weights. Compare the residual signal with V1 on held-out weeks, then test whether observable industry cycles or lagged moves in related sectors help distinguish continuation from reversal.
