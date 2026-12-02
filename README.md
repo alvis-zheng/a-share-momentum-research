@@ -10,6 +10,23 @@ Q2 had the highest average next-week return. The largest drop was from Q4 to Q5,
 
 ## Research roadmap
 
+The research extends V1 along three complementary dimensions: the temporal dependence of momentum predictability (V1.2), the definition and construction of industry signals (V2), and the estimation of dynamic multi-industry exposures (V3). These extensions also provide complementary frameworks for evaluating the robustness of findings across different modelling assumptions.
+
+### V1.2 — Industry cycles and state-dependent momentum (planned)
+
+Does the predictive ability of momentum depend on the state of the industry cycle?
+
+Let $S_{g,t}$ represent the state of industry $g$ at time $t$. A preliminary specification allows the predictive coefficients of industry and residual momentum to vary with the industry state:
+
+```math
+\begin{aligned}
+\beta_I(S_{g,t}) &= \beta_I+\theta_I S_{g,t},\\
+\beta_R(S_{g,t}) &= \beta_R+\theta_R S_{g,t}.
+\end{aligned}
+```
+
+The research will investigate observable proxies for industry cycle states, examine whether momentum signals exhibit continuation or reversal under different industry conditions, and assess the incremental out-of-sample predictive value of conditioning on these states. The linear specification serves as a starting point rather than a restriction on the model.
+
 ### V2 — Industry classification and construction sensitivity (planned)
 
 The baseline results differ across the SW2014 and SW2021 classification periods. V2 will investigate the extent to which momentum predictability depends on the definition and construction of industry momentum.
@@ -40,12 +57,17 @@ Key research questions include:
 - **Statistical identification:** How individual industry exposures can be distinguished when industry factors are highly correlated and historical observations are limited.
 - **Estimation stability:** How to balance responsiveness to changing exposures against statistical reliability, distinguishing underlying changes from estimation noise.
 - **Error propagation:** How uncertainty in estimated exposures affects momentum decomposition and the subsequent predictive power of residual momentum.
+- **Lagged industry relationships:** Whether stock-industry relationships operate contemporaneously or with a time lag, and whether incorporating lagged industry movements improves exposure estimation.
 
 The research will assess the suitability and limitations of existing statistical estimation methods and explore alternative estimation frameworks where necessary.
 
 Both the estimated exposures and the resulting residual momentum will be evaluated through statistical stability, economic interpretability and out-of-sample performance. Even if individual industry exposures cannot be reliably identified, their aggregate contribution to stock momentum may still be estimable.
 
 Beyond momentum decomposition, reliable dynamic industry exposure estimation could have broader applications in risk modelling, portfolio construction, return attribution and hedging.
+
+### Cross-version evaluation
+
+V1 provides a common benchmark, while V1.2, V2 and V3 investigate the temporal, constructional and structural dimensions of momentum predictability, respectively. These complementary frameworks allow findings to be tested across industry cycle states, alternative industry definitions and different exposure structures, helping distinguish robust predictive relationships from those dependent on particular modelling assumptions.
 
 [Detailed results, limitations and research plan](RESULTS.md)
 
