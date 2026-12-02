@@ -33,6 +33,38 @@ Removing the industry mean made the stock spread **8.94 bp more negative** than 
 
 ## Research plan
 
+### V1.2 — Industry cycles and state-dependent momentum
+
+**Does the predictive ability of momentum depend on the state of the industry cycle?**
+
+The V1 framework evaluates momentum signals across the full sample without explicitly accounting for the changing states of individual industries. However, the same momentum signal may have different predictive implications depending on the state of the industry in which it arises.
+
+Let $S_{g,t}$ represent the state of industry $g$ at time $t$, where stock $i$ belongs to industry $g$, and let $r_{i,t+h}$ denote its subsequent return over horizon $h$. A preliminary state-dependent predictive model can be formulated as:
+
+```math
+\begin{aligned}
+r_{i,t+h}={}&\alpha
++\beta_I\mathrm{INDMOM}_{g,t}
++\beta_R\mathrm{RESMOM}_{i,t}
++\delta S_{g,t}\\
+&+\theta_I S_{g,t}\mathrm{INDMOM}_{g,t}
++\theta_R S_{g,t}\mathrm{RESMOM}_{i,t}
++\varepsilon_{i,t+h}.
+\end{aligned}
+```
+
+The interaction terms allow the predictive relationships of industry and residual momentum to vary with the industry cycle state. Changes in the magnitude or sign of the conditional coefficients may help explain why momentum signals exhibit continuation under certain industry conditions and reversal under others.
+
+This linear interaction model serves as an initial specification rather than a restriction on the functional form of state-dependent predictability or the estimation of industry cycle states.
+
+- **Industry cycle estimation.** Investigate observable proxies for industry cycle states, including longer-horizon industry returns, trend direction, trend strength and market breadth. Distinguish market-implied industry cycles from underlying business cycles.
+- **State-dependent predictability.** Examine whether the direction, magnitude and statistical significance of the predictive relationships of INDMOM and RESMOM vary across industry states.
+- **Interaction effects.** Test whether the interaction coefficients are statistically significant and whether the conditional predictive coefficients change sign across industry states.
+- **Temporal sensitivity.** Assess the sensitivity of the results to alternative cycle definitions, estimation horizons and momentum windows, while accounting for information overlap between cycle variables and momentum signals.
+- **Out-of-sample evaluation.** Determine whether conditioning on industry states provides incremental predictive value relative to V1, using only information available at each prediction date.
+
+The objective is not to assume that industry cycles are directly observable or follow a predetermined structure, but to investigate whether observable market behaviour provides useful information about the time-varying predictive relationships of momentum signals.
+
 ### V2 — Industry classification and construction sensitivity
 
 **How much does the industry definition matter?**
@@ -41,6 +73,7 @@ Removing the industry mean made the stock spread **8.94 bp more negative** than 
 - **Constituent weighting.** Hold industry labels fixed and vary how much each stock contributes to its industry's momentum. Candidate weights include market capitalisation, free-float capitalisation, traded value and inverse volatility.
 - **Industry size.** Examine the sensitivity of industry momentum and within-industry momentum to alternative minimum constituent requirements.
 - **Robustness.** Retain the 10-day momentum window as the primary specification and use the 20-day window for robustness checks.
+
 
 ### V3 — Dynamic multi-industry exposure estimation
 
@@ -64,6 +97,7 @@ The central challenge is not simply constructing the decomposition, but reliably
 - **Adaptive estimation horizons.** The appropriate estimation window for a particular stock-industry relationship may itself change over time as market behaviour evolves.
 - **Temporal weighting.** Historical observations need not contribute equally to exposure estimation. Both the weighting structure and the rate at which older information loses relevance may vary across stocks, industries and time.
 - **Information selection.** Investigate which observable market variables provide useful information about industry exposures, including returns, trading activity and volatility.
+- **Lagged industry relationships.** Investigate whether stock-industry relationships operate contemporaneously or with a time lag, and whether accounting for lagged industry movements improves exposure estimation.
 - **Statistical identification.** Highly correlated industry factors may produce substantially different exposure estimates with similar explanatory power, making individual exposures difficult to identify.
 - **Responsiveness and stability.** Longer estimation windows may produce more stable estimates but respond slowly to changing exposures, while shorter windows may capture recent changes at the cost of greater estimation uncertainty.
 - **Error propagation.** Errors in estimated industry exposures may distort the residual momentum signal and affect subsequent conclusions about return predictability.
@@ -71,10 +105,11 @@ The central challenge is not simply constructing the decomposition, but reliably
 #### Proposed research approach
 
 1. Establish baseline exposure estimates using trailing regressions on industry returns, excluding the target stock from the industry return calculation where applicable.
-2. Assess the sensitivity of estimated exposures to estimation horizons, temporal weighting schemes and information sets.
+2. Assess the sensitivity of estimated exposures to estimation horizons, temporal weighting schemes, lag structures and information sets.
 3. Investigate alternative statistical estimation methods capable of accommodating heterogeneous and time-varying exposures, particularly under limited observations and correlated industry factors.
 4. Examine whether the individual exposures are statistically identifiable and whether their aggregate contribution can be estimated reliably even when individual estimates remain unstable.
 5. Construct residual momentum signals using the estimated exposures and compare their predictive performance with the original single-industry decomposition.
+6. Assess whether the findings remain robust across different industry cycle states identified in V1.2 and alternative industry constructions examined in V2.
 
 #### Evaluation
 
@@ -86,10 +121,9 @@ The proposed framework will be evaluated in terms of:
 - Sensitivity to modelling assumptions.
 - Out-of-sample return predictability.
 - Incremental predictive value relative to V1.
-
-A further question is whether observable industry cycles or lagged movements in related industries help distinguish momentum continuation from reversal.
+- Robustness across industry cycle states (V1.2).
+- Robustness across industry classifications and construction methods (V2).
 
 Reliable estimation of individual industry exposures is not assumed to be achievable. Identifying the conditions under which exposure estimation becomes unreliable, and examining whether the aggregate industry component remains estimable, are themselves potential research objectives.
 
 Beyond momentum decomposition, reliable dynamic industry exposure estimation could have applications in risk modelling, portfolio construction, return attribution and hedging.
-Estimate exposures using trailing data, for example with rolling regressions on industry returns that exclude the stock. Check whether correlated industries yield stable weights. Compare the residual signal with V1 on held-out weeks, then test whether observable industry cycles or lagged moves in related sectors help distinguish continuation from reversal.
